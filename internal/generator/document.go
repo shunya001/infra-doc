@@ -9,16 +9,16 @@ import (
 
 
 type DocumentData struct {
-	Project string
-	Hostname   string
-	OS      string
-	CPU     string
-	Memory  string
-	Disk       string
-	NetworkInterface string
-	IPAddress  string
-	Middleware string
-	Procedure  string
+	Project          string `json:"project"`
+	Hostname         string `json:"hostname"`
+	OS               string `json:"os"`
+	CPU              string `json:"cpu"`
+	Memory           string `json:"memory"`
+	Disk             string `json:"disk"`
+	NetworkInterface string `json:"network_interface"`
+	IPAddress        string `json:"ip_address"`
+	Middleware       string `json:"middleware"`
+	Procedure        string `json:"procedure"`
 }
 
 func GenerateFile(

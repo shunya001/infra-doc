@@ -1,12 +1,12 @@
 {
-  "Project": "web-prod",
-  "Hostname": "p-fukugyou-01",
-  "OS": "Ubuntu 26.04.1 LTS",
-  "CPU": "Model name:                              Intel(R) Core(TM) 5 120U",
-  "Memory": "7.6Gi",
-  "Disk": "1007G",
-  "NetworkInterface": "eth0",
-  "IPAddress": "172.18.178.254",
-  "Middleware": "",
-  "Procedure": ""
+  "project": "web-prod",
+  "hostname": "p-fukugyou-01",
+  "os": "Ubuntu 26.04.1 LTS",
+  "cpu": "Model name:                              Intel(R) Core(TM) 5 120U",
+  "memory": "7.6Gi",
+  "disk": "1007G",
+  "network_interface": "eth0",
+  "ip_address": "172.18.178.254",
+  "middleware": "",
+  "procedure": ""
 }
