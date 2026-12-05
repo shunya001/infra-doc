@@ -1,15 +1,14 @@
 infra-doc
-Infrastructure document generator CLI written in Go.
+Infrastructure Document Generator written in Go.
 
-インフラ設計書を自動生成する Go 製 CLI ツールです。
+Linuxサーバの情報を収集し、設計書やインベントリを自動生成するCLIツールです。
 
 Features
-Scan Linux server information
-Export system information as JSON
-Import JSON data
-Generate infrastructure documents
-Generate parameter sheets
-Generate build procedures
+Linux server information scanning
+JSON export
+JSON import
+Infrastructure document generation
+Multi-server inventory generation
 Collected Information
 Hostname
 OS
@@ -26,6 +25,8 @@ cd infra-doc
 go mod tidy
 Usage
 Scan Linux Server
+Scan the current Linux server and generate documents.
+
 go run . scan -p web-prod
 Generated files:
 
@@ -34,55 +35,82 @@ output/
 ├── system_info.md
 ├── basic_design.md
 └── parameter_sheet.md
-Generate Documents from JSON
+Import JSON
+Generate documents from exported JSON.
+
 go run . import output/server_info.json
 Generated files:
 
 output/
+├── system_info.md
 ├── basic_design.md
-├── parameter_sheet.md
-└── system_info.md
+└── parameter_sheet.md
+Generate Server Inventory
+Generate inventory from multiple JSON files.
+
+go run . inventory
+Generated file:
+
+output/
+└── server_inventory.md
 Example JSON
 {
-  "Project": "web-prod",
-  "Hostname": "server01",
-  "OS": "Ubuntu 24.04",
-  "CPU": "Intel Xeon",
-  "Memory": "8Gi",
-  "Disk": "50G",
-  "NetworkInterface": "eth0",
-  "IPAddress": "192.168.1.10"
+  "project": "web-prod",
+  "hostname": "server01",
+  "os": "Ubuntu 24.04",
+  "cpu": "Intel Xeon",
+  "memory": "8Gi",
+  "disk": "50G",
+  "network_interface": "eth0",
+  "ip_address": "192.168.1.10"
 }
+Example Inventory
+# Server Inventory
+
+| Hostname | OS | CPU | Memory | Disk | IP |
+|----------|----|------|--------|------|----|
+| web01 | Ubuntu | Xeon | 8Gi | 50G | 10.0.0.1 |
+| web02 | Ubuntu | Xeon | 8Gi | 50G | 10.0.0.2 |
 Roadmap
-Markdown document generation
-Linux system information collection
-JSON export
-JSON import
-Excel export (.xlsx)
-Multi-server inventory support
-Terraform integration
-AWS integration
+Linux Server Scan
+JSON Export
+JSON Import
+Infrastructure Document Generation
+Multi Server Inventory
+Excel Export
+Terraform Integration
+AWS Integration
 日本語
 概要
-Linuxサーバの情報を取得し、設計書やパラメータシートを自動生成するCLIツールです。
+Linuxサーバの情報を取得し、設計書やインベントリを自動生成するCLIツールです。
 
-主な機能
-サーバ情報取得
+機能
+Linux情報収集
 JSON出力
 JSON読込
 基本設計書生成
 パラメータシート生成
 構築手順書生成
-取得情報
+サーバインベントリ生成
+取得可能情報
 ホスト名
 OS
 CPU
 メモリ
 ディスク
-NIC
+ネットワークインターフェース
 IPアドレス
-今後予定
+使用例
+サーバ情報取得
+
+go run . scan -p web-prod
+JSONから設計書生成
+
+go run . import output/server_info.json
+インベントリ生成
+
+go run . inventory
+今後の予定
 Excel出力
-複数サーバ対応
 Terraform連携
 AWS連携

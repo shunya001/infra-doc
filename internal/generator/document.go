@@ -24,7 +24,7 @@ type DocumentData struct {
 func GenerateFile(
 	templatePath string,
 	outputPath string,
-	data DocumentData,
+	data interface{},
 ) error {
 	tmpl, err := template.ParseFiles(templatePath)
 	
